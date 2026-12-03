@@ -1,4 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  startTransition,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 let bookingPreloaded = false;
 const loadBookingModule = () => {
@@ -33,7 +40,8 @@ export function BookingIsland() {
     const observer = new IntersectionObserver(
       entries => {
         if (entries.some(entry => entry.isIntersecting)) {
-          setReady(true);
+          // A transition, so mounting the calendar mid-scroll yields to frames.
+          startTransition(() => setReady(true));
           observer.disconnect();
         }
       },

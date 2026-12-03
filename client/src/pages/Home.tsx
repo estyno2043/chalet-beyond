@@ -2,7 +2,14 @@ import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { HeroHandoff } from "@/components/HeroHandoff";
 import { ChaletIntroSection } from "@/components/ChaletIntroSection";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import {
+  lazy,
+  startTransition,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { GuestsProvider } from "@/contexts/GuestsContext";
 import "@/components/premium/premium.css";
 import { StickyContactBar } from "@/components/StickyContactBar";
@@ -49,17 +56,19 @@ function DeferredStory() {
     if (ready) return;
     // Also expose the complete document without requiring a scroll gesture.
     // The first-screen entrance gets the network and main thread first.
+    // Ahead-of-time mounts render as a transition: React yields between
+    // components, so a guest scrolling meanwhile never meets one long frame.
+    // Anchor clicks and scroll jumps below stay urgent; the guest is there now.
+    const prepare = () => startTransition(() => setReady(true));
     let idle: number | undefined;
     const warmup = window.setTimeout(() => {
       if ("requestIdleCallback" in window)
-        idle = window.requestIdleCallback(() => setReady(true), {
-          timeout: 1000,
-        });
-      else setReady(true);
+        idle = window.requestIdleCallback(prepare, { timeout: 1000 });
+      else prepare();
     }, 4000);
     const observer = new IntersectionObserver(
       entries => {
-        if (entries.some(entry => entry.isIntersecting)) setReady(true);
+        if (entries.some(entry => entry.isIntersecting)) prepare();
       },
       { rootMargin: "600px 0px" }
     );

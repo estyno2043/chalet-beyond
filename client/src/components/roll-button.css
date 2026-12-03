@@ -35,8 +35,13 @@
   -webkit-tap-highlight-color: transparent;
   transition:
     transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    translate var(--roll-magnet-ms, 140ms) cubic-bezier(0.23, 1, 0.32, 1),
     background-color 380ms var(--roll-ease),
     box-shadow 380ms var(--roll-ease);
+}
+/* A spring drives the strong pull frame by frame; a transition would lag it. */
+.roll-btn[data-magnetic="strong"] {
+  --roll-magnet-ms: 0ms;
 }
 .roll-btn[data-size="sm"] {
   height: 44px;

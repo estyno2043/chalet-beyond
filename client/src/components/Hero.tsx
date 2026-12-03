@@ -333,6 +333,7 @@ export function Hero() {
 
           <div className="chalet-hero__actions" data-reveal="2">
             <RollLink
+              magnetic="strong"
               href="#rezervacia"
               icon={
                 <CalendarDays size={16} strokeWidth={1.5} aria-hidden="true" />

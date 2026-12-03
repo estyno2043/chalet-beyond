@@ -90,6 +90,9 @@
       type="font/woff2"
       crossorigin
     />
+    <!-- The nav weather badge fetches from here on load (useJasnaWeather);
+         opening the connection early saves the DNS + TLS round trips. -->
+    <link rel="preconnect" href="https://api.open-meteo.com" crossorigin />
   </head>
   <body>
     <div id="root"></div>

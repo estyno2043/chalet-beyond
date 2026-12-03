@@ -132,7 +132,7 @@ export function Navigation() {
             aria-label={t.nav.home}
           >
             <img
-              src="/logo-light-v1.png"
+              src="/logo-light-v1.webp"
               alt="Chalet Beyond"
               width={195}
               height={144}

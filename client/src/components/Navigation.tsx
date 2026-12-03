@@ -102,7 +102,7 @@ export function Navigation() {
             scrollToHref("#rezervacia");
           }}
           className="chalet-promo-ticker"
-          title="Prejsť na výber termínu so zľavou 20 %"
+          title="Prejsť na výber termínu"
         >
           <div className="chalet-promo-ticker__track">
             <div className="chalet-promo-ticker__content">
@@ -171,11 +171,9 @@ export function Navigation() {
                 className="chalet-navigation__center-teaser group"
                 title="Prejsť na výber termínu v kalendári"
               >
-                <span className="chalet-navigation__teaser-badge font-mono">NOVEMBER −20 %</span>
-                <span className="chalet-navigation__teaser-sep">·</span>
                 <span className="chalet-navigation__teaser-highlight font-mono">SÚKROMNÝ CHALET S WELLNESSOM</span>
                 <span className="chalet-navigation__teaser-sep">·</span>
-                <span className="chalet-navigation__teaser-price font-mono">OD 240 € / NOC</span>
+                <span className="chalet-navigation__teaser-price font-mono">OD 300 € / NOC</span>
               </m.a>
             )}
           </AnimatePresence>

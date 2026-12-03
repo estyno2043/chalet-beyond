@@ -10,7 +10,7 @@ export const en: Dict = {
     book: "Book now",
     bookStay: "Book your stay",
     checkAvailability: "Check availability",
-    ticker: "Autumn special · −20% off all November stays · Private chalet with wellness · Rates from €240 / night · Automatic discount in calendar · Book with 20% off → · ",
+    ticker: "Private chalet with wellness · Rates from €300 / night · 20% off stays of 7+ nights · Book your dates → · ",
     writeUs: "Write to us",
     home: "Chalet Beyond — home",
     menuOpen: "Open menu",
@@ -27,7 +27,6 @@ export const en: Dict = {
     description:
       "A private chalet in Veľká Lomnica. The whole place, just for you.",
     offerCta: "Check available dates",
-    novemberPromo: "Autumn promo: −20% for all November stays",
     directLabel: "Book direct",
     statsLabel: "The chalet in numbers",
   },

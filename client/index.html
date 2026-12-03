@@ -69,10 +69,20 @@
     </script>
     <link rel="icon" type="image/png" href="/logo-nav.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
+    <!-- Same media query as PORTRAIT_QUERY in Hero.tsx, so each screen
+         preloads only the poster its <picture> will pick. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/media/hero/exterior-poster-portrait-v1.webp"
+      media="(max-width: 1023px) and (max-aspect-ratio: 3/4)"
+      fetchpriority="high"
+    />
     <link
       rel="preload"
       as="image"
       href="/media/hero/exterior-poster-v1.webp"
+      media="not all and (max-width: 1023px) and (max-aspect-ratio: 3/4)"
       fetchpriority="high"
     />
     <link

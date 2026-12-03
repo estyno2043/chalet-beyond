@@ -65,6 +65,15 @@ Original remains untouched. Exported media lives in `client/public/media/hero/`:
   3,136,819 bytes. Manual compact playback.
 - `exterior-poster-v1.webp`: first frame of the same source, 1600×900,
   156,496 bytes. Shown immediately and held until a decoded video frame exists.
+- `exterior-portrait-720p30-v1.mp4` (added 2026-12-03): 540×720, 30 fps,
+  silent H.264 faststart, 1,714,910 bytes. Portrait phones
+  (`(max-width: 1023px) and (max-aspect-ratio: 3/4)`). FFmpeg
+  `fps=30,crop=810:1080:622:0,scale=540:720:flags=lanczos`, libx264 CRF 27,
+  preset veryslow, GOP 60. The 3:4 crop sits at the CSS `object-position` 56 %,
+  so framing matches the full frame on any narrower screen; quality matches
+  the 30 fps file over the visible area (SSIM ≈ 0.966 against the source).
+- `exterior-poster-portrait-v1.webp` (added 2026-12-03): the same crop of the
+  first frame, 675×900, WebP q82, 66,218 bytes.
 
 The 60 fps export uses FFmpeg `scale=1280:720:flags=lanczos,fps=60`, libx264,
 CRF 21, preset slow, maxrate 3M, bufsize 6M, GOP 120, `-an -movflags +faststart`.

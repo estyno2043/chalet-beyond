@@ -22,6 +22,13 @@ import "./hero.css";
 const POSTER = "/media/hero/exterior-poster-v1.webp";
 const DESKTOP_VIDEO = "/media/hero/exterior-720p60-v1.mp4";
 const COMPACT_VIDEO = "/media/hero/exterior-720p30-v1.mp4";
+// A portrait phone shows only a narrow slice of the 16:9 frame. These files
+// are that slice: 3:4, cut at the 56 % the CSS object-position uses, so the
+// framing is identical at any narrower screen while a third of the pixels load.
+// index.html preloads the poster with the same media query.
+const PORTRAIT_POSTER = "/media/hero/exterior-poster-portrait-v1.webp";
+const PORTRAIT_VIDEO = "/media/hero/exterior-portrait-720p30-v1.mp4";
+const PORTRAIT_QUERY = "(max-width: 1023px) and (max-aspect-ratio: 3/4)";
 
 /** Lowest nightly rate for the whole chalet, read from the same table the pricing section uses. */
 const PRICE_FROM = Math.min(...Object.values(PRICE_PER_NIGHT));
@@ -42,18 +49,19 @@ const connection = () =>
 function readMediaPreferences() {
   // Prerendered markup carries no video; the browser decides once React runs.
   if (typeof window === "undefined")
-    return { desktop: false, reduced: false, autoplay: false };
+    return { desktop: false, portrait: false, reduced: false, autoplay: false };
   const net = connection();
   const effectiveType = net?.effectiveType;
   const slowNetwork = effectiveType === "slow-2g" || effectiveType === "2g";
   const constrainedNetwork = slowNetwork || effectiveType === "3g";
   const desktop =
     window.matchMedia("(min-width: 1024px)").matches && !constrainedNetwork;
+  const portrait = window.matchMedia(PORTRAIT_QUERY).matches;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Save-Data or a 2G mountain connection keeps the video from starting on its
   // own so the preloaded poster and interactive assets are not starved.
   const saveData = Boolean(net?.saveData) || slowNetwork;
-  return { desktop, reduced, autoplay: !reduced && !saveData };
+  return { desktop, portrait, reduced, autoplay: !reduced && !saveData };
 }
 
 /** One decoder. No scroll seeking, canvas, continuous JS loop or player SDK. */
@@ -80,18 +88,25 @@ export function Hero() {
   const [intro] = useState(() => !preferences.reduced);
   const [curtainUp, setCurtainUp] = useState(() => preferences.reduced);
   const enabled = preferences.autoplay;
-  const source = preferences.desktop ? DESKTOP_VIDEO : COMPACT_VIDEO;
+  const source = preferences.desktop
+    ? DESKTOP_VIDEO
+    : preferences.portrait
+      ? PORTRAIT_VIDEO
+      : COMPACT_VIDEO;
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
+    const portrait = window.matchMedia(PORTRAIT_QUERY);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const network = connection();
     const update = () => setPreferences(readMediaPreferences());
     desktop.addEventListener("change", update);
+    portrait.addEventListener("change", update);
     reduced.addEventListener("change", update);
     network?.addEventListener("change", update);
     return () => {
       desktop.removeEventListener("change", update);
+      portrait.removeEventListener("change", update);
       reduced.removeEventListener("change", update);
       network?.removeEventListener("change", update);
     };
@@ -253,14 +268,17 @@ export function Hero() {
         aria-hidden="true"
         data-settled={curtainUp}
       >
-        <img
-          src={POSTER}
-          alt=""
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          className="chalet-hero__poster"
-        />
+        <picture>
+          <source media={PORTRAIT_QUERY} srcSet={PORTRAIT_POSTER} />
+          <img
+            src={POSTER}
+            alt=""
+            width={1600}
+            height={900}
+            fetchPriority="high"
+            className="chalet-hero__poster"
+          />
+        </picture>
         {enabled && (
           <video
             key={source}

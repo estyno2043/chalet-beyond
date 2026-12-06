@@ -6,6 +6,7 @@ import {
   LONG_STAY_MIN_NIGHTS,
   MAX_GUESTS,
   MIN_NIGHTS,
+  minNightsFor,
   PRICE_PER_NIGHT,
 } from "./pricing";
 import { ACTIVE_PROMOTIONS, type DatePromotion } from "./pricing-promotions";
@@ -52,6 +53,19 @@ describe("base stay rules", () => {
     expect(() => quote("2026-09-11", "2026-09-13", 0, 2)).toThrow(
       /No published rate/
     );
+  });
+
+  it("requires three nights for any stay over New Year's Eve 2026", () => {
+    expect(minNightsFor("2026-12-30", "2027-01-02")).toBe(3);
+    expect(minNightsFor("2026-12-29", "2026-12-31")).toBe(3);
+    expect(minNightsFor("2027-01-01", "2027-01-03")).toBe(3);
+    expect(minNightsFor("2026-12-28", "2026-12-30")).toBe(2);
+    expect(minNightsFor("2027-01-02", "2027-01-04")).toBe(2);
+    expect(() => quote("2026-12-31", "2027-01-02")).toThrow(
+      /at least 3 nights, got 2/
+    );
+    expect(quote("2026-12-30", "2027-01-02").nights).toBe(3);
+    expect(quote("2026-12-28", "2026-12-30").nights).toBe(2);
   });
 
   it("counts spring and autumn clock changes by calendar day", () => {

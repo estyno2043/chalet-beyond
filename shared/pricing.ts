@@ -1,6 +1,13 @@
 import { ACTIVE_PROMOTIONS, type DatePromotion } from "./pricing-promotions";
 
 export const MIN_NIGHTS = 2;
+/**
+ * Dated minimum stays. A stay with any night from `from` through `through`
+ * (ISO dates, `through` is the last night) needs at least `nights` nights.
+ */
+export const MIN_STAY_RULES = [
+  { from: "2026-12-30", through: "2027-01-01", nights: 3 },
+] as const;
 export const MAX_GUESTS = 8;
 /** Bound per-night quote allocation; implausibly long inquiries need a manual quote. */
 export const MAX_QUOTE_NIGHTS = 3660;
@@ -69,6 +76,15 @@ function parseIsoDay(value: string): number {
   if (isoDay(day) !== value)
     throw new Error(`Invalid promotion date: ${value}`);
   return day;
+}
+
+/** Minimum nights for a stay from check-in to check-out, both ISO dates. */
+export function minNightsFor(from: string, to: string): number {
+  return MIN_STAY_RULES.reduce(
+    (min, rule) =>
+      from <= rule.through && to > rule.from ? Math.max(min, rule.nights) : min,
+    MIN_NIGHTS
+  );
 }
 
 function eurosToCents(value: number, description: string): number {
@@ -165,9 +181,10 @@ export function calcTotal(
   }
   const firstDay = calendarDay(from);
   const nights = calendarDay(to) - firstDay;
-  if (nights < MIN_NIGHTS) {
+  const minNights = minNightsFor(isoDay(firstDay), isoDay(firstDay + nights));
+  if (nights < minNights) {
     throw new Error(
-      `Stay must be at least ${MIN_NIGHTS} nights, got ${nights}`
+      `Stay must be at least ${minNights} nights, got ${nights}`
     );
   }
   if (nights > MAX_QUOTE_NIGHTS) {

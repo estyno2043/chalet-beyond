@@ -7,7 +7,7 @@ import { useGuests } from "@/contexts/GuestsContext";
 import {
   calcTotal,
   CHILD_PRICE_PER_NIGHT,
-  MIN_NIGHTS,
+  minNightsFor,
   PRICE_PER_NIGHT,
 } from "@shared/pricing";
 import {
@@ -117,7 +117,7 @@ export function BookingSection() {
   const valid = Boolean(
     range?.from &&
       range.to &&
-      nights >= MIN_NIGHTS &&
+      nights >= minNightsFor(isoDay(range.from), isoDay(range.to)) &&
       rangeIsFree(isoDay(range.from), isoDay(range.to), blocked)
   );
   const price = valid
@@ -175,11 +175,12 @@ export function BookingSection() {
     if (
       next.to &&
       isoDay(next.to) !== isoDay(next.from) &&
-      nightsBetween(isoDay(next.from), isoDay(next.to)).length < MIN_NIGHTS
+      nightsBetween(isoDay(next.from), isoDay(next.to)).length <
+        minNightsFor(isoDay(next.from), isoDay(next.to))
     ) {
       // Too short: say so and keep a check-in, so the next click can only
       // be the check-out.
-      fail(c.minNights);
+      fail(c.minNights(minNightsFor(isoDay(next.from), isoDay(next.to))));
       setRange({
         from: checkoutOnly.has(isoDay(next.from)) ? range.from : next.from,
       });
@@ -282,10 +283,10 @@ export function BookingSection() {
                 .filter(day => checkoutOnly.has(day))
                 .map(day => new Date(`${day}T00:00:00`)),
               tooShort: picking
-                ? {
-                    from: addDays(picking, 1),
-                    to: addDays(picking, MIN_NIGHTS - 1),
-                  }
+                ? (day: Date) =>
+                    day > picking &&
+                    nightsBetween(isoDay(picking), isoDay(day)).length <
+                      minNightsFor(isoDay(picking), isoDay(day))
                 : [],
               preview:
                 picking && hovered && hovered > picking

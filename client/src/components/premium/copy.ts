@@ -2,7 +2,6 @@ import type { Dict, Lang } from "@shared/i18n";
 import {
   LONG_STAY_DISCOUNT_RATE,
   LONG_STAY_MIN_NIGHTS,
-  MIN_NIGHTS,
 } from "@shared/pricing";
 import { useLang } from "@/i18n/LanguageProvider";
 
@@ -82,7 +81,8 @@ const sk = {
   optional: "voliteľné",
   dateError: "Vyberte príchod a odchod, minimálne 2 noci.",
   datesBusy: "Tento rozsah obsahuje obsadené noci. Vyberte iný odchod.",
-  minNights: `Minimálny pobyt sú ${MIN_NIGHTS} noci. Vyberte neskorší odchod.`,
+  minNights: (nights: number) =>
+    `Minimálny pobyt sú ${nights} noci. Vyberte neskorší odchod.`,
   assurances: "Bezplatné storno do 14 dní pred príchodom · Min. 2 noci",
   successBody:
     "Dopyt sme prijali. Ozveme sa vám s potvrdením dostupnosti a ďalším postupom.",
@@ -184,7 +184,8 @@ const de: Copy = {
   dateError: "Wählen Sie An- und Abreise, mindestens 2 Nächte.",
   datesBusy:
     "Dieser Zeitraum enthält belegte Nächte. Wählen Sie eine andere Abreise.",
-  minNights: `Mindestaufenthalt ${MIN_NIGHTS} Nächte. Wählen Sie eine spätere Abreise.`,
+  minNights: (nights: number) =>
+    `Mindestaufenthalt ${nights} Nächte. Wählen Sie eine spätere Abreise.`,
   assurances: "Kostenlos stornieren bis 14 Tage vor Anreise · Min. 2 Nächte",
   successBody:
     "Ihre Anfrage ist eingegangen. Wir melden uns mit Verfügbarkeit und den nächsten Schritten.",
@@ -278,7 +279,8 @@ const en: Copy = {
   optional: "optional",
   dateError: "Choose arrival and departure, at least 2 nights.",
   datesBusy: "This range includes occupied nights. Choose another departure.",
-  minNights: `The minimum stay is ${MIN_NIGHTS} nights. Choose a later departure.`,
+  minNights: (nights: number) =>
+    `The minimum stay is ${nights} nights. Choose a later departure.`,
   assurances: "Free cancellation until 14 days before arrival · Min. 2 nights",
   successBody:
     "We received your inquiry. We will contact you with availability and the next steps.",
@@ -372,7 +374,8 @@ const pl: Copy = {
   optional: "opcjonalne",
   dateError: "Wybierzcie przyjazd i wyjazd, minimum 2 noce.",
   datesBusy: "Ten zakres obejmuje zajęte noce. Wybierzcie inną datę wyjazdu.",
-  minNights: `Minimalny pobyt to ${MIN_NIGHTS} noce. Wybierzcie późniejszy wyjazd.`,
+  minNights: (nights: number) =>
+    `Minimalny pobyt to ${nights} noce. Wybierzcie późniejszy wyjazd.`,
   assurances: "Bezpłatne anulowanie do 14 dni przed przyjazdem · Min. 2 noce",
   successBody:
     "Otrzymaliśmy zapytanie. Skontaktujemy się z Wami z dostępnością i kolejnymi krokami.",

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { DayPicker, type DateRange } from "react-day-picker";
+import { DayPicker, labelDayButton, type DateRange } from "react-day-picker";
 import { sk, de, enUS, pl } from "react-day-picker/locale";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { useLang, useT } from "@/i18n/LanguageProvider";
@@ -110,6 +110,11 @@ export function BookingSection() {
   const fullyBlocked = blocked
     .filter(day => !checkoutOnly.has(day))
     .map(day => new Date(`${day}T00:00:00`));
+  // Booked nights draw one band; it rounds off where the booking ends and
+  // where a week row or month breaks it.
+  const taken = new Set(blocked);
+  const isBooked = (day: Date) =>
+    taken.has(isoDay(day)) && !checkoutOnly.has(isoDay(day));
   const nights =
     range?.from && range.to
       ? nightsBetween(isoDay(range.from), isoDay(range.to)).length
@@ -278,7 +283,27 @@ export function BookingSection() {
               ...fullyBlocked,
               ...(loading ? [() => true] : []),
             ]}
+            labels={{
+              labelDayButton: (date, modifiers, options, dateLib) => {
+                const label = labelDayButton(date, modifiers, options, dateLib);
+                if (modifiers.booked) return `${label}, ${c.legendBooked}`;
+                if (modifiers.checkoutOnly)
+                  return `${label}, ${c.legendCheckoutOnly}`;
+                return label;
+              },
+            }}
             modifiers={{
+              booked: fullyBlocked,
+              bookedStart: day =>
+                isBooked(day) &&
+                (day.getDay() === 1 ||
+                  day.getDate() === 1 ||
+                  !taken.has(isoDay(addDays(day, -1)))),
+              bookedEnd: day =>
+                isBooked(day) &&
+                (day.getDay() === 0 ||
+                  addDays(day, 1).getDate() === 1 ||
+                  !taken.has(isoDay(addDays(day, 1)))),
               checkoutOnly: blocked
                 .filter(day => checkoutOnly.has(day))
                 .map(day => new Date(`${day}T00:00:00`)),
@@ -296,6 +321,9 @@ export function BookingSection() {
                 picking && hovered && hovered > picking ? hovered : [],
             }}
             modifiersClassNames={{
+              booked: "booked",
+              bookedStart: "booked-start",
+              bookedEnd: "booked-end",
               checkoutOnly: "checkout-only",
               tooShort: "too-short",
               preview: "range-preview",
@@ -307,6 +335,18 @@ export function BookingSection() {
             endMonth={new Date(today.getFullYear() + 2, today.getMonth())}
           />
         </div>
+        {blocked.length > 0 ? (
+          <p className="booking-legend">
+            <span>
+              <i className="legend-booked" aria-hidden="true" />
+              {c.legendBooked}
+            </span>
+            <span>
+              <i className="legend-checkout-only" aria-hidden="true" />
+              {c.legendCheckoutOnly}
+            </span>
+          </p>
+        ) : null}
         <p id="availability-state" className="availability-state" role="status">
           {loading
             ? t.booking.availabilityLoading

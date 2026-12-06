@@ -279,6 +279,8 @@ Warm low-chroma neutrals support one functional amber accent. Keep the source CS
 
 **The Functional Amber Rule.** Below the hero, amber marks actions, money and calendar selection. Keep editorial prose and descriptive headings neutral; retain the existing hero and navigation exceptions.
 
+**The Ember Rule.** Booked nights in the calendar are ember (`oklch(0.4 0.12 28 / 0.55)` under a 135° hatch of `oklch(0.68 0.16 32 / 0.32)`), drawn as one band per booking that rounds off at week and month breaks, with struck-through day numbers. A booking's first night is still a check-out, so only its lower-right half is filled. Ember is the owner's requested red taken from the fire family of amber; it marks unavailability only and never actions or errors. The hatch and strike carry the state for viewers who cannot tell ember from amber.
+
 ## Typography
 
 **Display:** Thunder SemiBold LC, supplied by the owner. **Body:** Karla. **Data:** JetBrains Mono. All are locally served with `font-display: swap`; Thunder supplies the Latin Extended glyphs and Karla/Mono have Latin and Latin Extended files. All heading levels use Thunder. Body defaults to Karla (400, 1.65 leading); recurring prose uses the `body` and `description` roles above.

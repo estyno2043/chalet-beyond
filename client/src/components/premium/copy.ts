@@ -81,6 +81,8 @@ const sk = {
   optional: "voliteľné",
   dateError: "Vyberte príchod a odchod, minimálne 2 noci.",
   datesBusy: "Tento rozsah obsahuje obsadené noci. Vyberte iný odchod.",
+  legendBooked: "Obsadené",
+  legendCheckoutOnly: "Len odchod",
   minNights: (nights: number) =>
     `Minimálny pobyt sú ${nights} noci. Vyberte neskorší odchod.`,
   assurances: "Bezplatné storno do 14 dní pred príchodom · Min. 2 noci",
@@ -184,6 +186,8 @@ const de: Copy = {
   dateError: "Wählen Sie An- und Abreise, mindestens 2 Nächte.",
   datesBusy:
     "Dieser Zeitraum enthält belegte Nächte. Wählen Sie eine andere Abreise.",
+  legendBooked: "Belegt",
+  legendCheckoutOnly: "Nur Abreise",
   minNights: (nights: number) =>
     `Mindestaufenthalt ${nights} Nächte. Wählen Sie eine spätere Abreise.`,
   assurances: "Kostenlos stornieren bis 14 Tage vor Anreise · Min. 2 Nächte",
@@ -279,6 +283,8 @@ const en: Copy = {
   optional: "optional",
   dateError: "Choose arrival and departure, at least 2 nights.",
   datesBusy: "This range includes occupied nights. Choose another departure.",
+  legendBooked: "Booked",
+  legendCheckoutOnly: "Check-out only",
   minNights: (nights: number) =>
     `The minimum stay is ${nights} nights. Choose a later departure.`,
   assurances: "Free cancellation until 14 days before arrival · Min. 2 nights",
@@ -374,6 +380,8 @@ const pl: Copy = {
   optional: "opcjonalne",
   dateError: "Wybierzcie przyjazd i wyjazd, minimum 2 noce.",
   datesBusy: "Ten zakres obejmuje zajęte noce. Wybierzcie inną datę wyjazdu.",
+  legendBooked: "Zajęte",
+  legendCheckoutOnly: "Tylko wyjazd",
   minNights: (nights: number) =>
     `Minimalny pobyt to ${nights} noce. Wybierzcie późniejszy wyjazd.`,
   assurances: "Bezpłatne anulowanie do 14 dni przed przyjazdem · Min. 2 noce",
